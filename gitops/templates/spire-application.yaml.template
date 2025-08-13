@@ -13,9 +13,7 @@ spec:
   sources:
   - helm:
       valueFiles:
-      - ${DOLLAR}values/examples/production/values.yaml
-      - ${DOLLAR}values/examples/tornjak/values.yaml
-      - ${DOLLAR}values/examples/tornjak/values-ingress.yaml
+      - values.yaml
       values: |-
         global:
           installAndUpgradeHooks:
@@ -30,7 +28,7 @@ spec:
                 create: true
           openshift: true
         spire-server:
-          ca_subject:
+          casubject:
             country: US
             organization: Red Hat
             common_name: ${OPENSHIFT_APPS_DOMAIN}
